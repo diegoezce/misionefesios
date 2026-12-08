@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Misión Efesios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Portada de color, hermanas con color propio, mapa de insignias */
+:root{--bg:#faf7f4;--card:#ffffff;--fg:#35303a;--soft:#756d78;--line:#ebe4e1;--accent:#7d6b91;--on:#ffffff;--gold:#e9cfa0;--goldfg:#47381c;--tint:#f5f0ee;
+--display:'Fraunces',Georgia,serif;--body:'DM Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b20;--card:#28252c;--fg:#f1ecef;--soft:#b4abb6;--line:#413c46;--tint:#322e37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1b20;--card:#28252c;--fg:#f1ecef;--soft:#b4abb6;--line:#413c46;--tint:#322e37;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px}
+main{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px;min-width:0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2.3rem;font-weight:600}h2{font-size:1.6rem}h3{font-size:1.25rem}
+p{margin:0}.soft{color:var(--soft);font-size:.92rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:700 .95rem var(--body);border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:16px;padding:9px 14px;cursor:pointer}
+button:active{transform:translateY(2px)}
+button.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:linear-gradient(135deg,#e8dcea,#f4e1da 55%,#e3ebe0);color:#3b3342;border-radius:28px;padding:22px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.hero p{font-weight:700}.hero>div{min-width:0}.hero svg{width:84px;height:96px;flex:none}
+.girls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.girls button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-color:var(--c);overflow-wrap:anywhere}
+.girls i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font:600 1.4rem var(--display)}
+.girls button.on{background:var(--c);border-color:var(--c);color:#fff}.girls button.on i{background:#fff;color:var(--c)}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.map button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-color:var(--c)}
+.map svg{width:44px;height:44px;flex:none;border-radius:50%;background:var(--c);padding:8px}
+.map small{display:block;font-size:.75rem;color:var(--soft)}
+.map button.done{background:var(--gold);border-color:var(--gold);color:var(--goldfg)}.map button.done small{color:var(--goldfg)}
+.map button.sel{background:var(--c);color:#fff}.map button.sel small{color:#fff}.map button.sel svg{background:#0003}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.bar{height:18px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b9a6c9,#d9a9a4,#e9cfa0)}
+.verse{font-size:1.3rem;line-height:1.8;overflow-wrap:anywhere;background:var(--tint);border-radius:18px;padding:14px 16px}
+.verse button{font:inherit;padding:0 6px;line-height:1.5;border-radius:8px;border-width:0;margin:0 1px}
+.verse button.hid{color:transparent;background:var(--line);user-select:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+textarea,input,select{font:inherit;width:100%;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:14px;padding:10px}
+textarea{min-height:90px;resize:vertical}
+input.name{width:8.5em}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+button.half{text-align:left;font-weight:500}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(300px,86vw);background:var(--card);color:var(--fg);border:3px solid var(--gold);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px;text-align:center;z-index:20;box-shadow:0 12px 40px #0004;pointer-events:none}
+#toast div{font-size:2rem}
+@media (prefers-reduced-motion:no-preference){#toast{animation:pop .35s ease-out}}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.5)}}
+details summary{cursor:pointer;font-weight:800}
+</style>
+<main id="app"><h1>Misión Efesios</h1><p>Cargando la misión…</p></main>
+<script>
+const N=[23,22,21,32,33,24];
+const W=[{"t": "Elegidas", "r": [[1, 1, 14]], "g": "Salida a tomar helado", "q": ["¿Qué cosas dice el pasaje que Dios ya nos dio?", "¿Qué significa para vos ser adoptada como hija?", "¿Qué cambia en un día difícil si sabés que fuiste elegida?"], "d": "Caja del tesoro: anoten en papelitos las bendiciones que encuentren y guárdenlas."}, {"t": "Ojos abiertos", "r": [[1, 15, 23], [2, 1, 3]], "g": "Noche de peli con pochoclos", "q": ["¿Qué pide Pablo por sus amigos?", "¿Qué pedirías vos por cada una de tu casa?", "¿Cómo describe la vida antes de conocer a Dios?"], "d": "Escriban un deseo bueno para cada una y léanlo en la cena."}, {"t": "Un regalo", "r": [[2, 4, 15]], "g": "Spa en casa", "q": ["¿Qué diferencia hay entre un regalo y un premio?", "¿Para qué sirven las buenas obras si no nos salvan (2:10)?", "¿Quiénes estaban lejos y quiénes cerca?"], "d": "Regalo sorpresa: cada una prepara algo para otra sin que se lo haya ganado."}, {"t": "Una familia", "r": [[2, 16, 22], [3, 1, 6]], "g": "Una cosita de librería o skincare", "q": ["¿Qué imágenes usa para hablar de estar unidos?", "¿A quién te cuesta incluir? ¿Por qué?", "¿Cómo puede nuestra casa ser un lugar de paz?"], "d": "Construyan una pared con cajas con cosas que separan a la gente, y después derríbenla."}, {"t": "Su amor", "r": [[3, 7, 19]], "g": "Picnic al atardecer", "q": ["¿Qué medidas usa para hablar del amor de Cristo?", "¿Cuándo sentiste ese amor de cerca?", "¿Qué significa estar arraigadas, como una planta?"], "d": "Con lana o cinta, marquen en la plaza lo ancho y lo largo. Saquen una foto."}, {"t": "Unidas", "r": [[3, 20, 21], [4, 1, 10]], "g": "Bowling, patinaje o minigolf", "q": ["¿Qué cosas dice que son una sola?", "¿Qué actitud de 4:2 te cuesta más en casa?", "¿Qué puede hacer Dios según 3:20?"], "d": "Armen algo entre todas donde cada una tenga una parte distinta."}, {"t": "Ropa nueva", "r": [[4, 11, 24]], "g": "Merienda en una cafetería linda", "q": ["¿Qué dones distintos hay en nuestra familia?", "¿Qué significa crecer y no dejarse llevar por cualquier cosa?", "¿Qué costumbre vieja querés sacarte como una ropa?"], "d": "Anoten en una remera vieja lo que quieren dejar y en una limpia lo que quieren ponerse."}, {"t": "Palabras", "r": [[4, 25, 32], [5, 1, 6]], "g": "Hacer su postre favorito", "q": ["¿Qué dice sobre el enojo?", "¿Qué palabras edifican y cuáles lastiman?", "¿A quién necesitás perdonar o pedirle perdón?"], "d": "Un día entero de palabras que suman: cada una le dice algo lindo a las otras."}, {"t": "Hijas de luz", "r": [[5, 7, 20]], "g": "Noche de cocina: eligen el menú", "q": ["¿Cómo se nota que alguien anda en la luz?", "¿En qué se te va el tiempo sin darte cuenta?", "¿Por qué tres cosas das gracias hoy?"], "d": "Búsqueda nocturna con linternas: escondan frases del pasaje y ármenlas en orden."}, {"t": "Amar bien", "r": [[5, 21, 33]], "g": "Vale por un día sin tareas", "q": ["¿Qué quiere decir cuidarse unos a otros?", "¿Cómo se ve el amor en cosas concretas?", "¿Qué te gustaría que haya siempre en una familia?"], "d": "Entrevisten a un matrimonio que conozcan: qué los ayuda a cuidarse."}, {"t": "En casa", "r": [[6, 1, 12]], "g": "Tarde de juegos: eligen ellas", "q": ["¿Qué les pide a los hijos y qué a los padres?", "¿Cómo se ve honrar a mamá o papá un martes cualquiera?", "¿Contra qué dice que es la lucha?"], "d": "Cada una dice una cosa que la ayudaría a sentirse más escuchada."}, {"t": "Firmes", "r": [[6, 13, 24]], "g": "Una salida especial", "q": ["¿Qué parte de la armadura necesitás más hoy y por qué?", "¿Por quién podemos orar?", "¿Qué enseñanza de todo Efesios te llevás para el año?"], "d": "Gran final: recitado del libro por turnos y festejo en familia."}];
+const DEMO="Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios:";
+const keys=w=>W[w].r.flatMap(([c,a,b])=>Array.from({length:b-a+1},(_,i)=>c+"_"+(a+i)));
+const refs=w=>W[w].r.map(([c,a,b])=>c+":"+a+"–"+b).join(" y ");
+let docs={}, db=null, status="", ui={w:0,p:0,i:0,mode:"leer",lvl:1,placed:0,shown:false,cap:1,draft:null,msg:""};
+const NAMES=["Numi","Vicky","Pili","Mamá"];
+const PC=["#a8646f","#52787a","#7d6b91","#8f6f52"];
+const WC=["#7d6b91", "#a8646f", "#52787a", "#a06a55", "#5f7191", "#667a5c", "#8d647f", "#8a7448", "#7d6b91", "#a8646f", "#52787a", "#a06a55"];
+const ICON=["M7 10a5 5 0 0 1 10 0z M7.5 12h9L12 22z", "M3 9h18v11H3z M3 4l17-2 1 4-17 2z", "M12 3c3 3 3 7 0 11-3-4-3-8 0-11z M3 10c5 0 8 3 9 8-6 0-9-3-9-8z M21 10c-5 0-8 3-9 8 6 0 9-3 9-8z", "M16 3l5 5L9 20l-6 1 1-6z", "M3 10h18l-2 11H5z M8 10l3-7h2l3 7h-2l-2-5-2 5z", "M12 2a10 10 0 1 1-.1 0z M9 7a1.5 1.5 0 1 0 .1 0z M14 7a1.5 1.5 0 1 0 .1 0z M12 11a1.5 1.5 0 1 0 .1 0z", "M4 7h13v2h2a3.5 3.5 0 0 1 0 7h-2.5c-1 2-3 3-5 3h-2c-3 0-5.500-3-5.500-6z M17 11v3h2a1.500 1.500 0 0 0 0-3z M3 20h16v2H3z", "M4 12h16v9H4z M11 4h2v6h-2z", "M2 6q10-6 20 0L12 22z", "M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z", "M4 4h16v16H4z", "M12 2l3 7 7 .5-5.5 4.5 2 7.5-6.500-4-6.500 4 2-7.5L2 9.500 9 9z"];
+function svg(d,fill,box){const n="http://www.w3.org/2000/svg",e=document.createElementNS(n,"svg");e.setAttribute("viewBox",box||"0 0 24 24");e.setAttribute("aria-hidden","true");[].concat(d).forEach((x,i)=>{const p=document.createElementNS(n,"path");p.setAttribute("d",x);p.setAttribute("fill",[].concat(fill)[i]);e.append(p)});return e}
+const player=p=>{const d=docs["p"+p]||{nombre:NAMES[p],ok:{}};return /^La de 1[024]$/.test(d.nombre)?{...d,nombre:NAMES[p]}:d};
+const pre=()=>ui.p===0?"n":"c";
+const text=k=>{const [c,v]=k.split("_");return docs[pre()+c]?.v?.[v-1]||""};
+const chains={};
+function save(id,data){
+ docs[id]=data;
+ try{localStorage.setItem("efesios",JSON.stringify(docs))}catch(e){}
+ if(db) chains[id]=(chains[id]||Promise.resolve()).then(()=>db.collection("efesios").doc(id).set(data)).then(()=>{status=""},()=>{status="No se pudo guardar en la nube. Queda solo en este dispositivo.";render()});
+}
+function h(tag,attrs,...kids){
+ const e=document.createElement(tag);
+ for(const [k,v] of Object.entries(attrs||{})){if(k.startsWith("on"))e[k]=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}
+ for(const c of kids.flat()) if(c!=null&&c!==false) e.append(c);
+ return e;
+}
+const btn=(label,fn,cls,extra)=>h("button",{type:"button",class:cls,onclick:fn,...extra},label);
+const go=o=>{Object.assign(ui,o);render()};
+const reset={placed:0,shown:false};
+
+function parse(raw,c){
+ let t=raw.replace(/\r/g,"").replace(/\[[^\]]{1,4}\]|\([A-Z]{1,3}\)/g,"");
+ const lines=t.split("\n").map(s=>s.trim()).filter(Boolean);
+ if(lines.length===N[c-1]) return lines.map(s=>s.replace(/^\d+[\s.]*/,""));
+ t=lines.filter((s,i)=>/\d|[.,;:!?»”"]$/.test(s)||s.length>60||!/^\d/.test(lines[i+1]||"")).join(" ");
+ const first=t.search(/(^|\s)(1|\d)(?=\D)/); if(first>=0&&first<80) t=t.slice(first).replace(/^\s*\d+/,"");
+ const out=[];
+ for(let n=2;n<=N[c-1];n++){
+  const m=t.match(new RegExp("(^|[^\\d])"+n+"(?!\\d)"));
+  if(!m) break;
+  const at=m.index+m[1].length; out.push(t.slice(0,at)); t=t.slice(at+String(n).length);
+ }
+ out.push(t); return out.map(s=>s.trim());
+}
+
+let utter=null;
+function speak(s){
+ const say=t=>{const m=document.getElementById("snd");if(m)m.textContent=t};
+ const y=window.speechSynthesis;
+ if(y.speaking||y.pending)y.cancel();
+ utter=new SpeechSynthesisUtterance(s);
+ utter.lang=/\b(the|and|of)\b/i.test(s)?"en-US":"es-ES";
+ let state="";
+ utter.onstart=()=>{state="start";say("Leyendo… Si no oís nada, subí el volumen mientras suena.")};
+ utter.onend=()=>say(state==="start"?"Terminó de leer.":"El celu cortó la lectura sin reproducirla (código: fin).");
+ utter.onerror=e=>{state="error";say("El celu no dejó leer (código: "+e.error+").")};
+ say("Preparando la voz…");
+ y.speak(utter);
+ setTimeout(()=>{if(!state)say("El celu no respondió (código: sin inicio, voces: "+y.getVoices().length+").")},3000);
+}
+function practice(){
+ const ks=keys(ui.w); ui.i=Math.min(ui.i,ks.length-1);
+ const k=ks[ui.i], real=text(k), demo=!real, s=real||DEMO, words=s.split(/\s+/), p=player(ui.p);
+ if(demo){const c=+k.split("_")[0];return h("section",{class:"card"},
+  h("h3",{},"Falta un paso para empezar"),
+  h("p",{},"Para que "+p.nombre+" aprenda Efesios "+k.replace("_",":")+", primero hay que pegar el capítulo "+c+". Lo hace mamá una sola vez."),
+  h("div",{class:"row"},btn("Pegar el capítulo "+c,()=>{go({cap:c,open:true,draft:null,msg:""});document.getElementById("load").scrollIntoView()},"on")));}
+ const box=h("section",{class:"card"},
+  h("div",{class:"row"},h("h3",{},demo?"Ejemplo: Efesios 2:8 (RV 1909)":"Efesios "+k.replace("_",":")),p.ok[k]?h("span",{},"★ ya te sale"):null),
+  demo?h("p",{class:"soft"},"Para practicar tus versículos, cargá el texto más arriba, donde dice “Texto para…”."):null,
+  h("div",{class:"row"},[["leer","1 Leer"],["tapar","2 Tapar"],["armar","3 Armar"],["inicial","4 Iniciales"],["decir","5 De memoria"]].map(([m,l])=>btn(l,()=>go({mode:m,...reset}),ui.mode===m?"on":""))));
+ const v=h("div",{class:"verse"});
+ if(ui.mode==="leer"){
+  v.append(s);
+  box.append(v);
+  if(!window.speechSynthesis) box.append(h("p",{class:"soft"},"Este navegador no permite escuchar (código: sin voz)."));
+  else box.append(h("div",{class:"row"},btn("🔊 Escuchar",()=>speak(s))),h("p",{class:"soft",id:"snd",role:"status"}));
+ }else if(ui.mode==="tapar"){
+  const order=words.map((_,i)=>i).sort((a,b)=>((a*7919)%101)-((b*7919)%101));
+  const hid=new Set(order.slice(0,Math.ceil(words.length*ui.lvl/3)));
+  words.forEach((w,i)=>v.append(hid.has(i)?btn(w,e=>e.target.classList.toggle("hid"),"hid",{"aria-label":"palabra tapada"}):w," "));
+  box.append(h("p",{class:"soft"},"Decilo en voz alta. Tocá una palabra tapada si te trabás."),v,h("div",{class:"row"},["Fácil","Medio","Todo tapado"].map((l,i)=>btn(l,()=>go({lvl:i+1}),ui.lvl===i+1?"on":""))));
+ }else if(ui.mode==="armar"){
+  v.append(words.slice(0,ui.placed).join(" ")||"…");
+  const rest=words.map((w,i)=>[w,i]).slice(ui.placed).sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]);
+  box.append(h("p",{class:"soft"},"Tocá las palabras en orden."),v,
+   rest.length?h("div",{class:"chips"},rest.map(([w])=>btn(w,e=>{if(w===words[ui.placed]){const fin=ui.placed+1===words.length;go({placed:ui.placed+1});if(fin)reward(2,"¡Lo armaste!")}else{e.target.textContent="✗ "+w}}))):h("p",{},"¡Armado completo! 🎉"));
+ }else if(ui.mode==="inicial"){
+  v.append(words.map(w=>w.replace(/(\p{L})\p{L}+/gu,"$1__")).join(" "));
+  box.append(h("p",{class:"soft"},"Solo quedan las iniciales."),v);
+ }else{
+  v.append(ui.shown?s:"Recitalo sin mirar. Otra puede ser la jueza.");
+  box.append(v,ui.shown?h("div",{class:"row"},
+    btn("Me salió ★",()=>{save("p"+ui.p,{...p,ok:{...p.ok,[k]:Date.now()}});go({i:(ui.i+1)%ks.length,mode:"leer",...reset});reward(3,"¡Te salió de memoria!")},"on"),
+    btn("Todavía no",()=>go({mode:"tapar",...reset})))
+   :h("div",{class:"row"},btn("Mostrar para corregir",()=>go({shown:true}),"on")));
+ }
+ box.append(h("div",{class:"row"},btn("← Anterior",()=>go({i:ui.i-1,...reset}),"",{disabled:ui.i===0}),h("span",{class:"soft"},(ui.i+1)+" de "+ks.length),btn("Siguiente →",()=>go({i:ui.i+1,...reset}),"",{disabled:ui.i===ks.length-1})));
+ return box;
+}
+
+function reward(n,msg){
+ const p=player(ui.p);save("p"+ui.p,{...p,estrellas:(p.estrellas||0)+n});render();
+ document.getElementById("toast")?.remove();
+ const t=h("div",{id:"toast",role:"status"},h("div",{},"⭐".repeat(n)),h("b",{},msg+" +"+n),h("span",{},p.nombre+", ¡seguí así!"));
+ document.body.append(t);setTimeout(()=>t.remove(),2200);
+}
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function halves(){
+ const all=keys(ui.w).filter(k=>text(k).split(/\s+/).length>3);
+ if(all.length<2)return null;
+ const rounds=Math.ceil(all.length/4), r=(ui.round||0)%rounds, id=ui.p+"-"+ui.w+"-"+r;
+ if(ui.m?.id!==id){const set=all.slice(Math.min(r*4,Math.max(0,all.length-4))).slice(0,4);ui.m={id,set,ends:mix(set),sel:null,done:[],miss:""}}
+ const m=ui.m, cut=k=>{const w=text(k).split(/\s+/),n=Math.ceil(w.length/2);return [w.slice(0,n).join(" ")+"…","…"+w.slice(n).join(" ")]};
+ const piece=(k,end)=>btn((m.done.includes(k)?"✓ ":"")+cut(k)[end],()=>{
+   if(!end){m.sel=k;m.miss="";render()}
+   else if(!m.sel){m.miss="Primero tocá un comienzo.";render()}
+   else if(cut(m.sel)[1]===cut(k)[1]){m.done.push(m.sel);m.sel=null;m.miss="";render();if(m.done.length===m.set.length)reward(3,"¡Uniste todas!")}
+   else{m.miss="Casi. Probá con otro final.";render()}
+  },"half"+(!end&&m.sel===k?" on":""),{disabled:m.done.includes(k)});
+ return h("section",{class:"card"},h("h3",{},"Unir mitades"),
+  h("p",{class:"soft"},"Tocá un comienzo y después su final. Ronda "+(r+1)+" de "+rounds+"."),
+  h("b",{},"Comienzos"),m.set.map(k=>piece(k,0)),h("b",{},"Finales"),m.ends.map(k=>piece(k,1)),
+  m.miss?h("p",{role:"status"},m.miss):null,
+  m.done.length===m.set.length?h("div",{class:"row"},btn("Otra ronda →",()=>{ui.m=null;go({round:r+1})},"on")):null);
+}
+function review(){
+ const p=player(ui.p), old=Object.entries(p.ok).sort((a,b)=>a[1]-b[1]).slice(0,5);
+ return h("section",{class:"card"},h("h3",{},"Repaso del día"),
+  h("p",{class:"soft"},old.length?"Antes de aprender algo nuevo, recitá estos (son los que hace más que no repasás):":"Cuando marques versículos con ★, acá aparecen para repasar."),
+  h("div",{class:"row"},old.map(([k])=>btn(k.replace("_",":"),()=>{const w=W.findIndex((_,i)=>keys(i).includes(k));go({w,i:keys(w).indexOf(k),mode:"decir",...reset})}))));
+}
+
+function loader(){
+ const c=ui.cap, cur=ui.draft??(docs[pre()+c]?.v||[]).join("\n");
+ const ta=h("textarea",{id:"paste","aria-label":"Texto del capítulo "+c,placeholder:"Pegá acá todo el capítulo "+c+", con los números de versículo",oninput:e=>ui.draft=e.target.value});
+ ta.value=cur;
+ const d=h("details",{class:"card",id:"load",open:ui.open??![1,2,3,4,5,6].every(i=>docs[pre()+i]),ontoggle:e=>ui.open=e.target.open},
+  h("summary",{},"Texto para "+(ui.p===0?player(0).nombre:"Vicky, Pili y Mamá")+" ("+[1,2,3,4,5,6].filter(i=>docs[pre()+i]).length+" de 6 capítulos cargados)"),
+  h("p",{class:"soft"},(ui.p===0?player(0).nombre+" tiene su propio texto, en su versión. ":"Este texto es para todas menos "+player(0).nombre+". ")+"Copiá cada capítulo desde una app o web de la Biblia. Se hace una sola vez."),
+  h("div",{class:"row"},[1,2,3,4,5,6].map(i=>btn((docs[pre()+i]?"✓ ":"")+"Cap. "+i,()=>go({cap:i,draft:null,msg:""}),ui.cap===i?"on":""))),
+  ta,
+  h("div",{class:"row"},btn("Guardar capítulo "+c,()=>{
+    const v=parse(ta.value,c);
+    if(v.length===N[c-1]&&v.every(Boolean)){save(pre()+c,{v});go({draft:null,msg:"Capítulo "+c+" guardado. Revisalo: un versículo por renglón, sin títulos."})}
+    else go({draft:ta.value,msg:"Esperaba "+N[c-1]+" versículos y encontré "+v.filter(Boolean).length+". Revisá que estén los números, o poné un versículo por renglón."});
+  },"on")),
+  ui.msg?h("p",{role:"status"},ui.msg):null);
+ return d;
+}
+
+function render(){
+ const f=document.activeElement, fid=f&&f.id, pos=fid?f.selectionStart:null;
+ const p=player(ui.p), total=Object.keys(p.ok).length, w=W[ui.w];
+ const done=i=>keys(i).every(k=>p.ok[k]);
+ const note=docs["s"+ui.w]?.n||"";
+ const ta=h("textarea",{id:"note"+ui.w,"aria-label":"Lo que charlamos",placeholder:"Lo que charlamos, lo que dijo cada una, por quién oramos…",onchange:e=>save("s"+ui.w,{n:e.target.value})});
+ ta.value=note;
+ document.getElementById("app").replaceChildren(
+  h("header",{class:"hero"},h("div",{},h("h1",{},"Misión Efesios"),h("p",{},"¡Vamos, "+p.nombre+"! 12 semanas, 12 premios.")),
+   svg(["M50 6a50 50 0 1 1-.1 0z","M50 22C53 44 60 53 82 56C60 59 53 68 50 90C47 68 40 59 18 56C40 53 47 44 50 22z","M82 14c1 8 3 10 11 11-8 1-10 3-11 11-1-8-3-10-11-11 8-1 10-3 11-11z"],["#ffffff99","#9d86ad","#d9a9a4"],"0 0 100 114")),
+  h("div",{class:"girls"},[0,1,2,3].map(i=>btn([h("i",{"aria-hidden":"true"},[...player(i).nombre][0]),player(i).nombre],()=>go({p:i,draft:null,msg:"",open:undefined,...reset}),ui.p===i?"on":"",{style:"--c:"+PC[i],"aria-pressed":String(ui.p===i)}))),
+  h("div",{class:"row"},h("label",{for:"nm",class:"soft"},"Tu nombre"),h("input",{id:"nm",class:"name",value:p.nombre,maxlength:20,onchange:e=>{save("p"+ui.p,{...p,nombre:e.target.value.trim()||NAMES[ui.p]});render()}})),
+  h("div",{},h("p",{},h("b",{},total+" de 155")," versículos aprendidos · ",h("b",{},"⭐ "+(p.estrellas||0)+" estrellas")),h("div",{class:"bar"},h("i",{style:"width:"+total/1.55+"%"}))),
+  h("nav",{class:"map","aria-label":"Semanas"},W.map((x,i)=>btn([svg(ICON[i],"#fff"),h("span",{},x.t,h("small",{},"Sem. "+(i+1)+" · "+x.r[0][0]+":"+x.r[0][1]+(done(i)?" ★":"")))],()=>go({w:i,i:0,mode:"leer",...reset}),(done(i)?"done ":"")+(ui.w===i?"sel":""),{style:"--c:"+WC[i]}))),
+  h("section",{class:"card"},h("h2",{},"Semana "+(ui.w+1)+": "+w.t),
+   h("p",{},"Efesios "+refs(ui.w)+" · "+keys(ui.w).length+" versículos (unos "+Math.ceil(keys(ui.w).length/5)+" por día, de lunes a viernes)."),
+   h("p",{},(done(ui.w)?"🏆 Ganaste: ":"Premio al completarla: "),h("b",{},w.g)),
+   h("div",{class:"chips"},keys(ui.w).map((k,i)=>btn((p.ok[k]?"★ ":"")+k.replace("_",":"),()=>go({i,mode:"leer",...reset}),ui.i===i?"on":""))),
+   keys(ui.w).some(text)?h("details",{open:ui.all,ontoggle:e=>ui.all=e.target.open},h("summary",{},"Leer el pasaje completo"),keys(ui.w).map(k=>h("p",{},h("b",{},k.replace("_",":")+" "),text(k)||"(falta cargar)"))):null),
+  [1,2,3,4,5,6].every(i=>docs[pre()+i])?null:loader(),
+  review(),
+  practice(),
+  halves(),
+  h("section",{class:"card"},h("h3",{},"Para charlar juntas"),h("ul",{},w.q.map(q=>h("li",{},q))),h("h3",{},"Desafío de la semana"),h("p",{},w.d),ta),
+  [1,2,3,4,5,6].every(i=>docs[pre()+i])?loader():null,
+  status?h("p",{class:"soft",role:"status"},status):""
+ );
+ if(fid){const e=document.getElementById(fid);if(e){e.focus({preventScroll:true});try{if(pos!=null)e.setSelectionRange(pos,pos)}catch(x){}}}
+}
+try{docs=JSON.parse(localStorage.getItem("efesios"))||{}}catch(e){}
+render();
+(async()=>{
+ db=await window.claude?.use("db");
+ if(!db)return;
+ db.collection("efesios").onSnapshot(s=>{
+  if(s.metadata.hasPendingWrites||(s.empty&&s.metadata.fromCache))return;
+  const next={};s.docs.forEach(d=>next[d.id]=d.data());
+  docs=next;render();
+ },()=>{status="No se pudo leer lo guardado en la nube.";render()});
+})();
+</script>
