@@ -11,6 +11,10 @@ App familiar para memorizar el libro de Efesios en 12 semanas. Responder en espa
 - Juegos: Leer, Tapar, Armar, Iniciales, De memoria y Unir mitades. Repaso diario y estrellas.
 - Numi usa su propio texto (documentos `n1`-`n6`); las demás comparten `c1`-`c6`.
 
+## Publicación
+- Está en Vercel, conectado a este repo: cada push a `main` dispara un deploy automático. Las hijas entran desde sus celulares por esa URL.
+- Los cambios en otras ramas no se publican hasta que llegan a `main`.
+
 ## Datos
 - Avance: `p0`-`p3` (`nombre`, `ok`, `estrellas`). Notas: `s0`-`s11`.
 - Publicada como artifact de Claude usa su base de datos (colección `efesios`). Fuera de Claude `window.claude` no existe y guarda en `localStorage`, por dispositivo.
@@ -21,4 +25,3 @@ App familiar para memorizar el libro de Efesios en 12 semanas. Responder en espa
 
 ## Pendiente
 - El botón "Escuchar" no sonó en un iPhone 17 dentro de Claude. Falta probarlo como página independiente.
-- Las hijas son menores y no usan Claude: para que entren desde sus celulares, publicar `index.html` en un hosting web.
