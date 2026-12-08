@@ -24,4 +24,4 @@ App familiar para memorizar el libro de Efesios en 12 semanas. Responder en espa
 - Colores suaves y estéticos, sin cruces ni aspecto muy religioso (que no incomode a las adolescentes).
 
 ## Pendiente
-- El botón "Escuchar" no sonó en un iPhone 17 dentro de Claude. Falta probarlo como página independiente.
+- Botón "Escuchar": se adaptó para iPhone (voz en español elegida a mano, lectura por frases, suena con el celu en silencio, tocar de nuevo frena). Falta confirmar en el iPhone 17 desde Vercel.

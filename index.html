@@ -100,20 +100,33 @@ function parse(raw,c){
  out.push(t); return out.map(s=>s.trim());
 }
 
-let utter=null;
+let utter=[],voz={};
+function voces(){const y=window.speechSynthesis;if(!y)return;const vs=y.getVoices();
+ for(const l of["es","en"]){const c=vs.filter(v=>v.lang.toLowerCase().replace("_","-").startsWith(l));
+  voz[l]=c.find(v=>/es-(ar|419|mx|us)/i.test(v.lang)&&v.localService)||c.find(v=>v.localService&&v.default)||c.find(v=>v.localService)||c[0]||null}}
+if(window.speechSynthesis){voces();speechSynthesis.addEventListener?speechSynthesis.addEventListener("voiceschanged",voces):speechSynthesis.onvoiceschanged=voces}
 function speak(s){
  const say=t=>{const m=document.getElementById("snd");if(m)m.textContent=t};
  const y=window.speechSynthesis;
- if(y.speaking||y.pending)y.cancel();
- utter=new SpeechSynthesisUtterance(s);
- utter.lang=/\b(the|and|of)\b/i.test(s)?"en-US":"es-ES";
+ // iPhone: que suene aunque el celu esté en silencio
+ try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+ // Si ya está leyendo, el botón sirve para frenar (cancel + speak seguidos se traban en iPhone)
+ if(y.speaking||y.pending){y.cancel();utter=[];say("Lectura detenida.");return}
+ y.resume();
+ if(!voz.es&&!voz.en)voces();
+ const en=/\b(the|and|of)\b/i.test(s), v=en?voz.en:voz.es;
+ // En iPhone los textos largos se cortan: leer de a frases
+ const partes=(s.match(/[^.;:!?¡¿]+[.;:!?]*|[¡¿][^!?]*[!?]?/g)||[s]).map(t=>t.trim()).filter(Boolean);
  let state="";
- utter.onstart=()=>{state="start";say("Leyendo… Si no oís nada, subí el volumen mientras suena.")};
- utter.onend=()=>say(state==="start"?"Terminó de leer.":"El celu cortó la lectura sin reproducirla (código: fin).");
- utter.onerror=e=>{state="error";say("El celu no dejó leer (código: "+e.error+").")};
+ utter=partes.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);
+  u.lang=v?v.lang:(en?"en-US":"es-ES"); if(v)u.voice=v; u.rate=0.95;
+  if(i===0)u.onstart=()=>{state="start";say("Leyendo… Tocá de nuevo para frenar. Si no oís nada, subí el volumen.")};
+  if(i===partes.length-1)u.onend=()=>say(state==="start"?"Terminó de leer.":"El celu cortó la lectura sin reproducirla (código: fin).");
+  u.onerror=e=>{if(e.error==="interrupted"||e.error==="canceled")return;state="error";say("El celu no dejó leer (código: "+e.error+").")};
+  return u});
  say("Preparando la voz…");
- y.speak(utter);
- setTimeout(()=>{if(!state)say("El celu no respondió (código: sin inicio, voces: "+y.getVoices().length+").")},3000);
+ utter.forEach(u=>y.speak(u));
+ setTimeout(()=>{if(!state)say("El celu no respondió (código: sin inicio, voces: "+y.getVoices().length+"). Revisá que el iPhone no esté en silencio y probá de nuevo.")},3000);
 }
 function practice(){
  const ks=keys(ui.w); ui.i=Math.min(ui.i,ks.length-1);
