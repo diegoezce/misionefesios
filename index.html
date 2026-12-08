@@ -51,6 +51,9 @@ button.half{text-align:left;font-weight:500}
 #toast div{font-size:2rem}
 @media (prefers-reduced-motion:no-preference){#toast{animation:pop .35s ease-out}}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.5)}}
+.trail{margin:0 -6px}.trail svg{width:100%;height:auto;display:block}.trail .n{cursor:pointer}
+.idea{background:var(--tint);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.idea b.k{font:600 1.05rem var(--display)}.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 10px;color:#fff;background:var(--c)}
 details summary{cursor:pointer;font-weight:800}
 </style>
 <main id="app"><h1>Misión Efesios</h1><p>Cargando la misión…</p></main>
@@ -219,6 +222,33 @@ function loader(){
  return d;
 }
 
+const HALF=[{t:"Quiénes somos",s:"Cap. 1–3: todo lo que Dios ya hizo. Casi no hay instrucciones: es para mirar y agradecer.",c:"#9d86ad"},{t:"Cómo vivimos",s:"Cap. 4–6: “por eso, vivan así”. Lo que somos se nota en cómo caminamos juntas.",c:"#6f9187"}];
+const half=w=>w<5?0:w>5?1:2;
+const IDEA=[
+ ["“En Cristo”","Antes de que hiciéramos nada, Dios ya nos eligió, nos adoptó y nos llenó de regalos. Busquen cuántas veces aparece “en Cristo” o “en él”."],
+ ["Ver","Pablo pide que se nos abran los ojos para ver todo lo que tenemos. Y después recuerda, sin vueltas, de dónde veníamos."],
+ ["“Pero Dios…”","La historia gira en dos palabras (2:4). Lo que no podíamos ganar, Dios lo regala. Y une a los que estaban lejos con los que estaban cerca."],
+ ["Una familia nueva","Gente muy distinta pasa a ser una sola familia, como una casa que se va construyendo donde Dios vive."],
+ ["El secreto revelado","Lo que estaba escondido ahora se muestra: un amor más ancho, largo, alto y profundo de lo que se puede medir."],
+ ["“Por eso”","La bisagra del libro. Cierra la primera mitad con un festejo (3:20-21) y abre la segunda: “vivan de una manera digna” (4:1)."],
+ ["Crecer","Cada una tiene un don distinto para que el grupo crezca. Sacarse lo viejo y ponerse lo nuevo, como ropa."],
+ ["Palabras que suman","La vida nueva se nota en cómo hablamos, nos enojamos y perdonamos. Imitar a Dios como hijas que se parecen a su papá."],
+ ["Luz","Vivir como hijas de la luz: con los ojos abiertos, usando bien el tiempo y cantando juntas."],
+ ["Cuidarse","El amor de Cristo es el modelo de cómo cuidarnos unos a otros, empezando por casa."],
+ ["En casa","La familia nueva se vive en la familia de todos los días. Y hay una lucha que no se ve."],
+ ["Firmes","No hace falta pelear sola: estar firmes con lo que Dios da y orar unas por otras."]];
+function trail(cur,done){
+ const X=i=>i<6?34+i*54:34+(11-i)*54, Y=i=>i<6?78:200, col=i=>i===5?"#d4a86a":HALF[i<5?0:1].c;
+ let seg="";
+ for(let i=0;i<11;i++){const st=`stroke="${col(i<5?i:i+1)}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${done(i)?"":"1 9"}"`;
+  seg+=i===5?`<path d="M${X(5)} ${Y(5)}C${X(5)+62} ${Y(5)} ${X(6)+62} ${Y(6)} ${X(6)} ${Y(6)}" ${st}/>`:`<path d="M${X(i)} ${Y(i)}Q${(X(i)+X(i+1))/2} ${Y(i)+(i%2?9:-9)} ${X(i+1)} ${Y(i+1)}" ${st}/>`}
+ const node=i=>{const on=done(i)||i===cur,r=i===cur?20:15;return `<g class="n" data-w="${i}"><circle cx="${X(i)}" cy="${Y(i)}" r="${r}" fill="${on?col(i):"var(--card)"}" stroke="${col(i)}" stroke-width="3"/>${i===cur?`<circle cx="${X(i)}" cy="${Y(i)}" r="26" fill="none" stroke="${col(i)}" stroke-width="1.5" stroke-dasharray="3 4"/>`:""}<text x="${X(i)}" y="${Y(i)+5}" text-anchor="middle" font-size="${i===cur?17:14}" font-weight="700" style="fill:${on?"#fff":"var(--fg)"}">${i+1}</text></g>`};
+ const lab=(y,h,sub)=>`<text x="14" y="${y}" font-family="Fraunces,Georgia,serif" font-size="19" style="fill:${h.c}">${h.t}</text><text x="${h===HALF[0]?160:150}" y="${y}" font-size="12.5" style="fill:var(--soft)">${sub}</text>`;
+ const d=h("div",{class:"trail"});
+ d.innerHTML=`<svg viewBox="0 0 370 262" role="img" aria-label="Mapa de Efesios: las semanas 1 a 5 son “quiénes somos”, la 6 es la bisagra y de la 7 a la 12 son “cómo vivimos”. Estás en la semana ${cur+1}."><title>Mapa de Efesios</title>`+lab(30,HALF[0],"cap. 1–3")+lab(252,HALF[1],"cap. 4–6")+seg+[...Array(12).keys()].map(node).join("")+`<text x="${X(5)-26}" y="${(Y(5)+Y(6))/2+5}" text-anchor="end" font-size="13" font-weight="700" style="fill:#b08447">bisagra 4:1 «por eso…»</text></svg>`;
+ d.onclick=e=>{const g=e.target.closest(".n");if(g)go({w:+g.dataset.w,i:0,mode:"leer",...reset})};
+ return d;
+}
 function render(){
  const f=document.activeElement, fid=f&&f.id, pos=fid?f.selectionStart:null;
  const p=player(ui.p), total=Object.keys(p.ok).length, w=W[ui.w];
@@ -232,8 +262,14 @@ function render(){
   h("div",{class:"girls"},[0,1,2,3].map(i=>btn([h("i",{"aria-hidden":"true"},[...player(i).nombre][0]),player(i).nombre],()=>go({p:i,draft:null,msg:"",open:undefined,...reset}),ui.p===i?"on":"",{style:"--c:"+PC[i],"aria-pressed":String(ui.p===i)}))),
   h("div",{class:"row"},h("label",{for:"nm",class:"soft"},"Tu nombre"),h("input",{id:"nm",class:"name",value:p.nombre,maxlength:20,onchange:e=>{save("p"+ui.p,{...p,nombre:e.target.value.trim()||NAMES[ui.p]});render()}})),
   h("div",{},h("p",{},h("b",{},total+" de 155")," versículos aprendidos · ",h("b",{},"⭐ "+(p.estrellas||0)+" estrellas")),h("div",{class:"bar"},h("i",{style:"width:"+total/1.55+"%"}))),
+  h("section",{class:"card"},h("h2",{},"El mapa de Efesios"),
+   h("p",{},"Efesios es una carta en dos mitades. La primera cuenta "+"quiénes somos por lo que Dios hizo; la segunda, cómo se vive eso en el día a día. Cada semana es una parada del camino."),
+   trail(ui.w,done),
+   HALF.map(x=>h("p",{class:"soft"},h("span",{class:"tag",style:"--c:"+x.c},x.t)," ",x.s))),
   h("nav",{class:"map","aria-label":"Semanas"},W.map((x,i)=>btn([svg(ICON[i],"#fff"),h("span",{},x.t,h("small",{},"Sem. "+(i+1)+" · "+x.r[0][0]+":"+x.r[0][1]+(done(i)?" ★":"")))],()=>go({w:i,i:0,mode:"leer",...reset}),(done(i)?"done ":"")+(ui.w===i?"sel":""),{style:"--c:"+WC[i]}))),
   h("section",{class:"card"},h("h2",{},"Semana "+(ui.w+1)+": "+w.t),
+   h("div",{class:"idea"},h("p",{},h("span",{class:"tag",style:"--c:"+(half(ui.w)===2?"#c49556":HALF[half(ui.w)].c)},half(ui.w)===2?"La bisagra":"Mitad "+(half(ui.w)+1)+" · "+HALF[half(ui.w)].t)),
+    h("p",{},h("b",{class:"k"},"Palabra clave: "+IDEA[ui.w][0])),h("p",{},IDEA[ui.w][1])),
    h("p",{},"Efesios "+refs(ui.w)+" · "+keys(ui.w).length+" versículos (unos "+Math.ceil(keys(ui.w).length/5)+" por día, de lunes a viernes)."),
    h("p",{},(done(ui.w)?"🏆 Ganaste: ":"Premio al completarla: "),h("b",{},w.g)),
    h("div",{class:"chips"},keys(ui.w).map((k,i)=>btn((p.ok[k]?"★ ":"")+k.replace("_",":"),()=>go({i,mode:"leer",...reset}),ui.i===i?"on":""))),

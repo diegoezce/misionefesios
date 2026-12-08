@@ -8,6 +8,7 @@ App familiar para memorizar el libro de Efesios en 12 semanas. Responder en espa
 ## Qué tiene
 - Jugadoras: Numi (10), Vicky (12), Pili (14) y Mamá.
 - 12 semanas que cubren los 155 versículos (constante `W`: título, pasajes, premio, preguntas y desafío).
+- Mapa del libro: Efesios en dos mitades (cap. 1–3 "Quiénes somos", cap. 4–6 "Cómo vivimos", bisagra en 4:1), camino dibujado con las 12 semanas (`trail`) y palabra clave + idea central por semana (`IDEA`, `HALF`). Textos propios, sin copiar videos ni marcas.
 - Juegos: Leer, Tapar, Armar, Iniciales, De memoria y Unir mitades. Repaso diario y estrellas.
 - Numi usa su propio texto (documentos `n1`-`n6`); las demás comparten `c1`-`c6`.
 
