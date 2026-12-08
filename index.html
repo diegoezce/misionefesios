@@ -108,12 +108,11 @@ if(window.speechSynthesis){voces();speechSynthesis.addEventListener?speechSynthe
 function speak(s){
  const say=t=>{const m=document.getElementById("snd");if(m)m.textContent=t};
  const y=window.speechSynthesis;
- // iPhone: que suene aunque el celu esté en silencio
- try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
  // Si ya está leyendo, el botón sirve para frenar (cancel + speak seguidos se traban en iPhone)
  if(y.speaking||y.pending){y.cancel();utter=[];say("Lectura detenida.");return}
- y.resume();
- if(!voz.es&&!voz.en)voces();
+ // iPhone a veces deja la cola trabada: limpiarla antes de hablar (en el mismo toque)
+ y.cancel(); y.resume();
+ voces();
  const en=/\b(the|and|of)\b/i.test(s), v=en?voz.en:voz.es;
  // En iPhone los textos largos se cortan: leer de a frases
  const partes=(s.match(/[^.;:!?¡¿]+[.;:!?]*|[¡¿][^!?]*[!?]?/g)||[s]).map(t=>t.trim()).filter(Boolean);
@@ -126,7 +125,8 @@ function speak(s){
   return u});
  say("Preparando la voz…");
  utter.forEach(u=>y.speak(u));
- setTimeout(()=>{if(!state)say("El celu no respondió (código: sin inicio, voces: "+y.getVoices().length+"). Revisá que el iPhone no esté en silencio y probá de nuevo.")},3000);
+ setTimeout(()=>{if(!state){const vs=y.getVoices(),es=vs.filter(x=>/^es/i.test(x.lang)).length,app=navigator.standalone?"icono":/CriOS|FxiOS|Instagram|FBAN|WhatsApp|Claude/i.test(navigator.userAgent)?"otra app":"navegador",ios=(navigator.userAgent.match(/OS (\d+)_/)||[])[1]||"?";
+  say("El celu no respondió (v2 · voces: "+vs.length+" · en español: "+es+" · voz: "+(v?v.name:"ninguna")+" · abierta desde: "+app+" · iOS "+ios+"). Probá tocar de nuevo.")}},3000);
 }
 function practice(){
  const ks=keys(ui.w); ui.i=Math.min(ui.i,ks.length-1);
