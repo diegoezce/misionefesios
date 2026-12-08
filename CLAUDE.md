@@ -9,7 +9,7 @@ App familiar para memorizar el libro de Efesios en 12 semanas. Responder en espa
 - Jugadoras: Numi (10), Vicky (12), Pili (14) y Mamá.
 - 12 semanas que cubren los 155 versículos (constante `W`: título, pasajes, premio, preguntas y desafío).
 - Mapa del libro: Efesios en dos mitades (cap. 1–3 "Quiénes somos", cap. 4–6 "Cómo vivimos", bisagra en 4:1), camino dibujado con las 12 semanas (`trail`) y palabra clave + idea central por semana (`IDEA`, `HALF`). Textos propios, sin copiar videos ni marcas.
-- Juegos: Leer, Tapar, Armar, Iniciales, De memoria y Unir mitades. Repaso diario y estrellas.
+- Juegos: Leer, Tapar, Armar, Iniciales (primera letra + rayitas según el largo, se toca para espiar; da 1 estrella y pasa a De memoria), De memoria y Unir mitades. Repaso diario y estrellas.
 - Numi usa su propio texto (documentos `n1`-`n6`); las demás comparten `c1`-`c6`.
 
 ## Publicación
@@ -25,4 +25,4 @@ App familiar para memorizar el libro de Efesios en 12 semanas. Responder en espa
 - Colores suaves y estéticos, sin cruces ni aspecto muy religioso (que no incomode a las adolescentes).
 
 ## Pendiente
-- Botón "Escuchar": se adaptó para iPhone (voz en español elegida a mano, lectura por frases, suena con el celu en silencio, tocar de nuevo frena). Falta confirmar en el iPhone 17 desde Vercel.
+- Botón "Escuchar": se adaptó para iPhone (limpia la cola de voz, voz en español elegida a mano, lectura por frases, tocar de nuevo frena) y muestra un diagnóstico "v2" si no arranca. En el iPhone 17 seguía sin sonar ("no respondió"): falta el texto completo del diagnóstico.

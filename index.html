@@ -40,6 +40,7 @@ button:disabled{opacity:.45;cursor:default}
 .bar{height:18px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b9a6c9,#d9a9a4,#e9cfa0)}
 .verse{font-size:1.3rem;line-height:1.8;overflow-wrap:anywhere;background:var(--tint);border-radius:18px;padding:14px 16px}
 .verse button{font:inherit;padding:0 6px;line-height:1.5;border-radius:8px;border-width:0;margin:0 1px}
+.verse button.ini{background:transparent;letter-spacing:.04em;padding:0 3px}.verse button.peek{background:var(--gold);color:var(--goldfg)}
 .verse button.hid{color:transparent;background:var(--line);user-select:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 textarea,input,select{font:inherit;width:100%;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:14px;padding:10px}
@@ -159,8 +160,10 @@ function practice(){
   box.append(h("p",{class:"soft"},"Tocá las palabras en orden."),v,
    rest.length?h("div",{class:"chips"},rest.map(([w])=>btn(w,e=>{if(w===words[ui.placed]){const fin=ui.placed+1===words.length;go({placed:ui.placed+1});if(fin)reward(2,"¡Lo armaste!")}else{e.target.textContent="✗ "+w}}))):h("p",{},"¡Armado completo! 🎉"));
  }else if(ui.mode==="inicial"){
-  v.append(words.map(w=>w.replace(/(\p{L})\p{L}+/gu,"$1__")).join(" "));
-  box.append(h("p",{class:"soft"},"Solo quedan las iniciales."),v);
+  const cue=w=>w.replace(/(\p{L})(\p{L}+)/gu,(_,a,b)=>a+"_".repeat(b.length));
+  words.forEach(w=>v.append(/\p{L}\p{L}/u.test(w)?btn(ui.shown?w:cue(w),e=>{const b=e.currentTarget;b.textContent=b.textContent===w?cue(w):w;b.classList.toggle("peek")},"ini"+(ui.shown?" peek":""),{"aria-label":ui.shown?w:"palabra que empieza con "+w.match(/\p{L}/u)[0]}):w," "));
+  box.append(h("p",{class:"soft"},"Decilo en voz alta mirando solo la primera letra. Las rayitas te dicen cuán larga es la palabra. Si te trabás, tocala para espiar."),v,
+   h("div",{class:"row"},btn(ui.shown?"Volver a tapar":"Mostrar todo",()=>go({shown:!ui.shown})),btn("¡Lo dije entero! → De memoria",()=>{const ok=!ui.shown;go({mode:"decir",...reset});if(ok)reward(1,"¡Muy bien! Ahora sin ayuda.")},"on")));
  }else{
   v.append(ui.shown?s:"Recitalo sin mirar. Otra puede ser la jueza.");
   box.append(v,ui.shown?h("div",{class:"row"},
